@@ -1,0 +1,526 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>WerkBuddi</title>
+<meta name="claude:search" content="Landing page for WerkBuddi, a phone app for appliance repair and field service businesses. The page is a moving scene: a sunny garden by day or a lit courtyard by night, a work van that drives in, and live app screens (Money, Calendar, Invoice) whose numbers and bars animate. It lists what the app does and a support contact, in English and Spanish.">
+<meta name="description" content="WerkBuddi keeps customers, jobs, invoices and your money in one app, built for appliance repair and field service pros. In English and Spanish.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@600;700&family=Lilita+One&family=Montserrat:wght@600;700;800&family=Nunito+Sans:opsz,wght@6..12,400;6..12,700;6..12,800&display=swap" rel="stylesheet">
+<style>
+/* The idea: the page is a place, not a brochure. You arrive in the app's own world (garden by day,
+   courtyard by night), the van pulls in, and the screens are the real layered art with live numbers.
+   Everything you read sits on the app's own furniture: the gold-rimmed sign board and its glossy pills. */
+:root {
+  color-scheme: dark;
+  --navy-900: #06122b;
+  --navy-800: #0b2148;
+  --board: #0d2436;
+  --board-2: #123a4a;
+  --ink: #f4f8ff;
+  --ink-soft: #c3d1ea;
+  --gold: #ffc21f;
+  --gold-hi: #ffe58a;
+  --gold-deep: #c87a00;
+  --line: rgba(130, 175, 255, .28);
+  --font-display: "Lilita One", "Arial Rounded MT Bold", "Trebuchet MS", sans-serif;
+  --font-body: "Nunito Sans", "Segoe UI", system-ui, sans-serif;
+  --wrap: 1160px;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { margin: 0; background: var(--navy-900); color: var(--ink); font-family: var(--font-body); font-size: 1.0625rem; line-height: 1.6; -webkit-font-smoothing: antialiased; overflow-x: hidden; }
+img { max-width: 100%; height: auto; display: block; }
+a { color: inherit; }
+button { font: inherit; }
+a:focus-visible, button:focus-visible { outline: 3px solid var(--gold); outline-offset: 3px; border-radius: 10px; }
+.wrap { width: min(var(--wrap), 100% - 40px); margin-inline: auto; }
+h1, h2, h3 { font-family: var(--font-display); font-weight: 400; line-height: 1.05; margin: 0; text-wrap: balance; }
+
+/* ---------- the scene ---------- */
+.scene { position: relative; min-height: min(100svh, 860px); overflow: hidden; isolation: isolate; display: flex; flex-direction: column; }
+.sky { position: absolute; inset: -8% -4% -8% -4%; z-index: -3; will-change: transform; }
+.sky img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: opacity .9s ease; }
+.sky .day { object-position: 50% 62%; }
+.sky .night { object-position: 50% 58%; opacity: 0; }
+[data-time="night"] .sky .night { opacity: 1; }
+[data-time="night"] .sky .day { opacity: 0; }
+.scene::after { content: ""; position: absolute; inset: auto 0 0 0; height: 34%; z-index: -1; background: linear-gradient(180deg, transparent, rgba(6,18,43,.55) 55%, var(--navy-900)); pointer-events: none; }
+.scene::before { content: ""; position: absolute; inset: 0 0 auto 0; height: 130px; z-index: -1; background: linear-gradient(180deg, rgba(6,18,43,.6), transparent); pointer-events: none; }
+
+.top { display: flex; align-items: center; justify-content: space-between; gap: 14px; padding-block: 16px; }
+.top .logo { width: clamp(150px, 20vw, 220px); height: auto; filter: drop-shadow(0 4px 10px rgba(0,0,0,.5)); }
+.tools { display: flex; align-items: center; gap: 10px; }
+.tools a { text-decoration: none; font-weight: 800; font-size: .95rem; color: #fff; text-shadow: 0 2px 6px rgba(0,0,0,.7); padding: 6px 8px; }
+.pillbox { display: inline-flex; padding: 3px; border-radius: 999px; background: rgba(6,18,43,.72); border: 2px solid var(--gold); box-shadow: 0 4px 14px rgba(0,0,0,.4); }
+.pillbox button { border: 0; background: transparent; color: var(--ink-soft); font-weight: 800; font-size: .85rem; padding: 6px 12px; border-radius: 999px; cursor: pointer; display: inline-flex; align-items: center; gap: 6px; }
+.pillbox button[aria-pressed="true"] { background: linear-gradient(180deg, var(--gold-hi), var(--gold)); color: #1b1300; }
+.pillbox svg { width: 16px; height: 16px; }
+
+.stage { flex: 1; display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); align-items: end; gap: 20px; padding-bottom: clamp(28px, 5vw, 64px); position: relative; }
+
+/* the sign board: the same furniture as the app's Home menu */
+.board {
+  position: relative; align-self: center;
+  padding: clamp(22px, 3vw, 36px);
+  border-radius: 30px;
+  background: linear-gradient(160deg, var(--board-2), var(--board) 60%);
+  box-shadow: 0 0 0 4px var(--gold), 0 0 0 6px var(--gold-deep), 0 6px 0 6px #9a5f00, 0 12px 0 6px #7a4a00, 0 18px 0 6px #5a3600, 0 24px 0 6px #3d2500, 0 56px 70px rgba(0,0,0,.65), inset 0 2px 0 rgba(255,255,255,.12);
+}
+.board::before, .board::after { content: ""; position: absolute; top: 12px; width: 10px; height: 10px; border-radius: 50%; background: radial-gradient(circle at 35% 30%, #fff3c4, var(--gold) 55%, var(--gold-deep)); }
+.board::before { left: 14px; } .board::after { right: 14px; }
+h1 { font-size: clamp(2.5rem, 5.6vw, 4.4rem); transform: translateZ(54px) skewX(-6deg); transform-origin: left bottom; text-shadow: 0 1px 0 #cfdcf2, 0 2px 0 #a5b8da, 0 3px 0 #7389b6, 0 4px 0 #4a5d8d, 0 5px 0 #29365f, 0 12px 20px rgba(0,0,0,.6); }
+h1 .gold { color: var(--gold); display: block; text-shadow: 0 1px 0 #f0b000, 0 2px 0 #d99600, 0 3px 0 #b97a00, 0 4px 0 #8f5c00, 0 5px 0 #5e3b00, 0 12px 20px rgba(0,0,0,.6); }
+.lede { font-size: clamp(1.05rem, 1.4vw, 1.2rem); color: var(--ink-soft); margin: 18px 0 0; max-width: 33rem; }
+.cta { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 24px; }
+
+/* glossy pills, as on the app's sign */
+.gloss { --c1: #ffb23a; --c2: #e66a00; position: relative; display: inline-flex; align-items: center; gap: 10px; padding: 12px 22px; border-radius: 999px; font-weight: 800; color: #fff; text-decoration: none; text-shadow: 0 2px 3px rgba(0,0,0,.45); background: linear-gradient(180deg, var(--c1), var(--c2)); border: 2px solid rgba(255,255,255,.55); box-shadow: 0 4px 0 rgba(0,0,0,.35), 0 10px 20px rgba(0,0,0,.3); overflow: hidden; }
+.gloss::before { content: ""; position: absolute; inset: 2px 8px 52% 8px; border-radius: 999px; background: linear-gradient(180deg, rgba(255,255,255,.6), rgba(255,255,255,.05)); pointer-events: none; }
+.gloss.gold { --c1: #ffe072; --c2: #f0a400; color: #241700; text-shadow: none; }
+.gloss.blue { --c1: #49a6ff; --c2: #1257d6; }
+a.gloss { transition: transform .12s ease; } a.gloss:hover { transform: translateY(-2px); } a.gloss:active { transform: translateY(2px) scale(.98); }
+.note { margin: 14px 0 0; font-size: .9rem; color: var(--ink-soft); }
+
+/* the van and the phone are separate layers in the scene */
+.props { position: relative; align-self: end; height: 100%; min-height: 420px; }
+.van { position: absolute; left: -6%; bottom: 2%; width: min(62%, 430px); will-change: transform; animation: driveIn 2.6s cubic-bezier(.16,.8,.2,1) .2s both; }
+.van img { width: 100%; filter: drop-shadow(0 16px 12px rgba(0,0,0,.45)); animation: idle 1.2s ease-in-out 2.8s infinite; }
+.van::after { content: ""; position: absolute; left: -22%; top: 46%; width: 44%; height: 34%; border-radius: 50%; background: radial-gradient(closest-side, rgba(255,236,160,.85), transparent); opacity: 0; transition: opacity .9s; pointer-events: none; }
+[data-time="night"] .van::after { opacity: 1; }
+@keyframes driveIn { from { transform: translateX(120vw); } to { transform: none; } }
+@keyframes idle { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-2px); } }
+
+.phone { border-radius: clamp(18px, 2.4vw, 32px); overflow: hidden; border: 4px solid #0a1022; outline: 2px solid rgba(255,255,255,.22); box-shadow: 0 26px 54px rgba(0,0,0,.6); background: #0a1022; cursor: pointer; padding: 0; display: block; }
+.phone svg, .phone img { width: 100%; height: auto; display: block; }
+.hero-phone { position: absolute; right: 0; bottom: -3%; width: min(46%, 300px); --by: -26deg; --bx: 8deg; --bz: 4deg; }
+@keyframes float { 0%, 100% { translate: 0 0; } 50% { translate: 0 -10px; } }
+
+/* layered screens: each layer group moves on its own */
+.live svg g, .live svg rect, .live svg text, .live svg use, .live svg circle, .live svg line { transform-box: fill-box; transform-origin: center; }
+.live .in-up { animation: inUp .55s cubic-bezier(.2,.9,.3,1.2) both; }
+.live .in-drop { animation: inDrop .7s cubic-bezier(.2,.9,.3,1.3) both; }
+.live .grow { transform-origin: center bottom !important; animation: grow .8s cubic-bezier(.2,.9,.3,1.15) both; }
+.live .pulse { animation: pulse 2.6s ease-in-out 1.6s infinite; }
+.live .blink { animation: blink 1.6s ease-in-out infinite; }
+@keyframes inUp { from { opacity: 0; transform: translateY(26px); } to { opacity: 1; transform: none; } }
+@keyframes inDrop { from { opacity: 0; transform: translateY(-40px) scale(.9); } to { opacity: 1; transform: none; } }
+@keyframes grow { from { transform: scaleY(0); } to { transform: scaleY(1); } }
+@keyframes pulse { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.035); } }
+@keyframes blink { 0%, 100% { opacity: 1; } 50% { opacity: .35; } }
+
+/* ---------- what it does: the sign post ---------- */
+.does { padding-block: clamp(48px, 7vw, 96px); }
+.does h2, .screens h2, .support h2 { font-size: clamp(1.9rem, 3.6vw, 2.8rem); }
+.sub { color: var(--ink-soft); max-width: 40rem; margin: 12px 0 0; }
+.signs { list-style: none; margin: clamp(26px, 4vw, 44px) 0 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; }
+.signs li { padding: 20px; border-radius: 24px; background: linear-gradient(160deg, var(--board-2), var(--board) 65%); box-shadow: 0 0 0 2px var(--gold-deep), 0 0 0 4px rgba(255,194,31,.35), 0 14px 30px rgba(0,0,0,.35); }
+.signs h3 { font-size: 1.25rem; letter-spacing: .01em; }
+.signs .gloss { padding: 9px 18px; }
+.signs p { margin: 14px 0 0; color: var(--ink-soft); }
+.c-orange { --c1: #ffab3d; --c2: #e45f00; } .c-green { --c1: #5fd34a; --c2: #178a1c; } .c-teal { --c1: #3fc7b4; --c2: #0b7d78; }
+.c-blue { --c1: #49a6ff; --c2: #1257d6; } .c-purple { --c1: #b57bff; --c2: #6a2bd0; } .c-gold { --c1: #ffe072; --c2: #f0a400; color: #241700; text-shadow: none; }
+
+/* ---------- screens ---------- */
+.screens { padding-block: clamp(40px, 6vw, 80px); background: linear-gradient(180deg, var(--navy-900), var(--navy-800) 50%, var(--navy-900)); }
+.screens-grid { display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); gap: clamp(24px, 5vw, 64px); align-items: center; }
+.pair { display: flex; justify-content: center; gap: clamp(12px, 2.4vw, 28px); align-items: flex-start; }
+.pair .phone { width: min(46%, 290px); margin: 0; }
+.pair .phone:nth-child(2) { margin-top: 9%; cursor: default; }
+.chips { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 22px; padding: 0; list-style: none; }
+.chips li { border: 1.5px solid var(--line); border-radius: 999px; padding: 6px 14px; font-weight: 800; font-size: .92rem; }
+.tap { margin-top: 18px; font-size: .9rem; color: var(--gold-hi); font-weight: 700; }
+
+/* ---------- support ---------- */
+.support { padding-block: clamp(48px, 7vw, 88px); }
+.support .board { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: 24px; align-items: center; }
+.support p { color: var(--ink-soft); margin: 10px 0 0; max-width: 32rem; }
+.mail { font-family: var(--font-display); font-size: clamp(1.2rem, 2.5vw, 1.75rem); color: var(--gold); text-decoration: none; overflow-wrap: anywhere; }
+.mail:hover { text-decoration: underline; }
+footer { border-top: 1px solid var(--line); color: var(--ink-soft); font-size: .92rem; }
+footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px 24px; padding-block: 24px; }
+
+
+/* ---------- depth and breath: every piece is a solid object that tilts toward you and breathes ---------- */
+.stage, .props, .signs, .pair, .support, .top { perspective: 760px; }
+.tilt { transform: rotateX(calc(var(--bx, 0deg) + var(--rx, 0deg))) rotateY(calc(var(--by, 0deg) + var(--ry, 0deg))) rotateZ(var(--bz, 0deg)); transform-style: preserve-3d; transition: transform .28s ease-out, opacity .8s ease; will-change: transform; }
+.breathe { animation: breathe var(--bt, 6s) ease-in-out var(--bd, 0s) infinite; }
+@keyframes breathe { 0%, 100% { scale: 1; translate: 0 0; } 50% { scale: 1.045; translate: 0 -14px; } }
+@keyframes sway { 0% { rotate: 1 1 0 -9deg; } 50% { rotate: 1 -1 0 9deg; } 100% { rotate: 1 1 0 -9deg; } }
+@media (hover: none) { .tilt.breathe { animation: breathe var(--bt, 6s) ease-in-out var(--bd, 0s) infinite, sway calc(var(--bt, 6s) * 1.7) ease-in-out var(--bd, 0s) infinite; } }
+.reveal { opacity: 0; --bx: 55deg; }
+.board > * { transform: translateZ(44px); }
+.board > .cta { transform: translateZ(96px); }
+.signs li h3 { transform: translateZ(70px); }
+.signs li p { transform: translateZ(28px); }
+.signs li { box-shadow: 0 0 0 2px var(--gold-deep), 0 0 0 4px rgba(255,194,31,.35), 0 5px 0 4px #7a4c00, 0 10px 0 4px #5a3800, 0 15px 0 4px #3d2600, 0 40px 44px rgba(0,0,0,.55); }
+.phone.tilt { box-shadow: 1px 1px 0 #1b2547, 2px 2px 0 #1b2547, 3px 3px 0 #18203f, 4px 4px 0 #18203f, 5px 5px 0 #141b36, 6px 6px 0 #141b36, 7px 7px 0 #10162c, 9px 9px 0 #10162c, 11px 11px 0 #0c1124, 13px 13px 0 #0c1124, 34px 50px 60px rgba(0,0,0,.65); }
+.pair .phone { position: relative; }
+.phone.tilt::after, .signs li::after { content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none; background: radial-gradient(420px circle at var(--mx, 30%) var(--my, 0%), rgba(255,255,255,.13), transparent 55%); mix-blend-mode: screen; }
+.signs li { position: relative; }
+.sky img { animation: skyBreathe 14s ease-in-out infinite; }
+@keyframes skyBreathe { 0%, 100% { scale: 1.04; } 50% { scale: 1.16; } }
+.gloss { animation: glow 3.6s ease-in-out infinite; }
+.signs li:nth-child(2n) .gloss { animation-delay: -1.2s; } .signs li:nth-child(3n) .gloss { animation-delay: -2.4s; }
+@keyframes glow { 0%, 100% { filter: brightness(1); } 50% { filter: brightness(1.28) saturate(1.2) drop-shadow(0 0 10px rgba(255,220,120,.55)); } }
+.top .logo { animation: breathe 6s ease-in-out infinite, logoTurn 9s ease-in-out infinite; }
+@keyframes logoTurn { 0%, 100% { rotate: y -16deg; } 50% { rotate: y 16deg; } }
+.van::before { content: ""; position: absolute; left: 8%; right: 6%; bottom: -3%; height: 12%; border-radius: 50%; background: radial-gradient(closest-side, rgba(0,0,0,.55), transparent); animation: shadowBreathe 1.2s ease-in-out 2.8s infinite; z-index: -1; }
+@keyframes shadowBreathe { 0%, 100% { scale: 1; opacity: 1; } 50% { scale: .96; opacity: .8; } }
+.signs li:nth-child(1) { --bd: -.5s; } .signs li:nth-child(2) { --bd: -1.6s; } .signs li:nth-child(3) { --bd: -2.7s; } .signs li:nth-child(4) { --bd: -3.8s; } .signs li:nth-child(5) { --bd: -4.9s; } .signs li:nth-child(6) { --bd: -6s; }
+.signs li { --bt: 7s; } .pair .phone:nth-child(2) { --bd: -3s; --by: 22deg; --bx: 6deg; } .pair .phone:nth-child(1) { --by: -22deg; --bx: 6deg; }
+.hero-phone { --bt: 5.5s; } .scene .board { --bt: 7s; --by: -9deg; --bx: 3deg; transform-origin: 0% 50%; margin-left: 4%; }
+.scene .board > .cta { transform: translateZ(64px); }
+.signs li:nth-child(odd) { --by: -7deg; } .signs li:nth-child(even) { --by: 7deg; } .signs li { --bx: 5deg; }
+.does h2, .screens h2, .support h2 { text-shadow: 0 1px 0 #a5b8da, 0 2px 0 #7389b6, 0 3px 0 #4a5d8d, 0 4px 0 #29365f, 0 10px 16px rgba(0,0,0,.55); }
+.van img { animation: idle 1.2s ease-in-out 2.8s infinite, vanLean 5s ease-in-out 2.8s infinite; }
+@keyframes vanLean { 0%, 100% { rotate: y -9deg; scale: 1; } 50% { rotate: y 9deg; scale: 1.05; } }
+.mail { display: inline-block; animation: breathe 5s ease-in-out infinite; text-shadow: 0 2px 0 #9a5f00, 0 4px 0 #5e3b00, 0 10px 16px rgba(0,0,0,.5); }
+
+
+/* ---------- a living world: wind, light and sparks that never stop ---------- */
+.fx { position: absolute; inset: 0; width: 100%; height: 100%; z-index: -2; pointer-events: none; }
+#bgfx { position: fixed; inset: 0; width: 100%; height: 100%; z-index: -1; pointer-events: none; }
+.rays { position: absolute; left: 41%; top: 3%; width: 150vmax; height: 150vmax; margin: -75vmax 0 0 -75vmax; z-index: -2; pointer-events: none; mix-blend-mode: screen; opacity: .55; transition: opacity .9s;
+  background: repeating-conic-gradient(from 0deg, rgba(255,244,190,.5) 0deg 5deg, transparent 5deg 17deg);
+  -webkit-mask-image: radial-gradient(closest-side, #000 0%, rgba(0,0,0,.5) 28%, transparent 62%); mask-image: radial-gradient(closest-side, #000 0%, rgba(0,0,0,.5) 28%, transparent 62%);
+  animation: spin 70s linear infinite, raysBreathe 7s ease-in-out infinite; }
+[data-time="night"] .rays { left: 60%; top: 6%; opacity: .32; background: repeating-conic-gradient(from 0deg, rgba(170,205,255,.45) 0deg 4deg, transparent 4deg 20deg); }
+@keyframes spin { to { rotate: 360deg; } }
+@keyframes raysBreathe { 0%, 100% { scale: .92; } 50% { scale: 1.1; } }
+.cloud { position: absolute; z-index: -2; pointer-events: none; top: var(--t); left: -40%; width: var(--w); aspect-ratio: 3 / 1; border-radius: 50%; filter: blur(22px); opacity: var(--o);
+  background: radial-gradient(closest-side, rgba(255,255,255,.95), rgba(255,255,255,0)); animation: drift var(--d) linear var(--dl) infinite; transition: opacity .9s; }
+[data-time="night"] .cloud { background: radial-gradient(closest-side, rgba(120,150,255,.55), rgba(120,150,255,0)); }
+@keyframes drift { from { translate: 0 0; } to { translate: 190vw 0; } }
+.aurora { position: fixed; z-index: -1; pointer-events: none; width: 70vmax; height: 70vmax; border-radius: 50%; filter: blur(70px); opacity: .5; }
+.aurora.a { left: -20vmax; top: 30vh; background: radial-gradient(closest-side, rgba(47,139,255,.55), transparent); animation: roam 26s ease-in-out infinite; }
+.aurora.b { right: -25vmax; top: 55vh; background: radial-gradient(closest-side, rgba(255,186,40,.34), transparent); animation: roam 34s ease-in-out -12s infinite reverse; }
+@keyframes roam { 0%, 100% { translate: 0 0; scale: 1; } 33% { translate: 22vw -18vh; scale: 1.25; } 66% { translate: 8vw 20vh; scale: .85; } }
+.screens { background: linear-gradient(180deg, transparent, rgba(11,33,72,.55) 50%, transparent) !important; }
+.signs li, .board { background-size: 220% 220%; animation-name: breathe, surface; animation-duration: var(--bt, 6s), 12s; animation-timing-function: ease-in-out; animation-iteration-count: infinite; animation-delay: var(--bd, 0s), var(--bd, 0s); }
+@keyframes surface { 0%, 100% { background-position: 0% 0%; } 50% { background-position: 100% 100%; } }
+@media (hover: none) { .signs li.tilt.breathe, .board.tilt.breathe { animation-name: breathe, sway, surface; animation-duration: var(--bt, 6s), calc(var(--bt, 6s) * 1.7), 12s; animation-delay: var(--bd, 0s); } }
+
+/* ---------- small screens ---------- */
+@media (max-width: 860px) {
+  .scene { min-height: 0; }
+  .stage { grid-template-columns: minmax(0, 1fr); padding-bottom: 28px; }
+  .props { min-height: 0; height: auto; padding-bottom: 14vw; }
+  .van { left: -2%; right: auto; width: 58%; bottom: 0; z-index: 2; }
+  .hero-phone { position: relative; right: auto; bottom: auto; width: min(62%, 300px); margin: 18px 2% 0 auto; --by: -18deg; --bx: 6deg; --bz: 2deg; }
+  .sky .day { object-position: 38% 100%; }
+  .scene::after { height: 16%; }
+  .cta .gloss { padding: 11px 18px; font-size: .95rem; }
+  .scene .board { --by: 0deg; transform-origin: 50% 50%; margin-inline: 5%; }
+  .scene .board > .cta { transform: translateZ(40px); }
+  .scene .board > * { transform: translateZ(24px); }
+  h1 { transform: translateZ(34px) skewX(-6deg); }
+  .signs li:nth-child(odd), .signs li:nth-child(even) { --by: 0deg; }
+  .pair .phone:nth-child(1) { --by: -14deg; } .pair .phone:nth-child(2) { --by: 14deg; }
+  .signs, .stage, .pair, .support { perspective: 620px; }
+  .tools a { display: none; }
+  .signs { grid-template-columns: minmax(0, 1fr); }
+  .screens-grid, .support .board { grid-template-columns: minmax(0, 1fr); }
+}
+@media (min-width: 861px) and (max-width: 1100px) { .signs { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .breathe, .tilt.breathe, .gloss, .top .logo, .mail, .van::before, .van img, .van, .van img, .hero-phone, .live .in-up, .live .in-drop, .live .grow, .live .pulse, .live .blink { animation: none; }
+  .sky img { transition: none; animation: none; }
+  .rays, .cloud, .aurora, .signs li, .board { animation: none !important; }
+  .fx, #bgfx { display: none; }
+  .reveal { opacity: 1; --bx: 0deg; }
+}
+</style>
+</head>
+<body data-time="day">
+<canvas id="bgfx" aria-hidden="true"></canvas>
+<div class="aurora a" aria-hidden="true"></div><div class="aurora b" aria-hidden="true"></div>
+
+<header class="scene" id="scene">
+  <div class="sky" id="sky" aria-hidden="true">
+    <img class="day" src="img/garden-day.webp" alt="" width="2000" height="1125">
+    <img class="night" src="img/courtyard-night.webp" alt="" width="1199" height="1312">
+  </div>
+  <div class="rays" aria-hidden="true"></div>
+  <div class="cloud" style="--t:4%;--w:46vw;--o:.5;--d:60s;--dl:-10s" aria-hidden="true"></div>
+  <div class="cloud" style="--t:16%;--w:34vw;--o:.38;--d:85s;--dl:-50s" aria-hidden="true"></div>
+  <div class="cloud" style="--t:9%;--w:58vw;--o:.3;--d:110s;--dl:-80s" aria-hidden="true"></div>
+  <canvas class="fx" id="fx" aria-hidden="true"></canvas>
+
+  <div class="wrap top">
+    <img class="logo" src="img/logo.webp" alt="WerkBuddi" width="760" height="276">
+    <nav class="tools" aria-label="Page">
+      <a href="#what-it-does" data-i18n="nav_does">What it does</a>
+      <a href="#support" data-i18n="nav_support">Support</a>
+      <span class="pillbox" role="group" aria-label="Day or night">
+        <button type="button" id="t-day" aria-pressed="true" aria-label="Day"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="12" cy="12" r="4.2" fill="currentColor"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></svg></button>
+        <button type="button" id="t-night" aria-pressed="false" aria-label="Night"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z"/></svg></button>
+      </span>
+      <span class="pillbox" role="group" aria-label="Language">
+        <button type="button" id="lang-en" aria-pressed="true">EN</button>
+        <button type="button" id="lang-es" aria-pressed="false">ES</button>
+      </span>
+    </nav>
+  </div>
+
+  <div class="wrap stage">
+    <div class="board">
+      <h1><span data-i18n="h1_a">Work smarter.</span> <span class="gold" data-i18n="h1_b">Live better.</span></h1>
+      <p class="lede" data-i18n="lede">WerkBuddi keeps your customers, jobs, invoices and money in one app, built for appliance repair and field service pros who run the business from the truck.</p>
+      <div class="cta">
+        <span class="gloss gold" data-i18n="soon">Coming soon to the App Store</span>
+        <a class="gloss blue" href="#support" data-i18n="cta_support">Get in touch</a>
+      </div>
+      <p class="note" data-i18n="note">In English and Spanish. Day and night looks.</p>
+    </div>
+
+    <div class="props">
+      <div class="van" id="van"><img src="img/van.webp" alt="A white work van with ladders on the roof" width="820" height="462"></div>
+      <button type="button" class="phone hero-phone live" id="money" aria-label="Money screen from the app. Press to replay the animation."><img src="img/money.jpg" alt="" width="640" height="960"></button>
+    </div>
+  </div>
+</header>
+
+<main>
+  <section class="does wrap" id="what-it-does">
+    <h2 data-i18n="does_h">One app for the whole job</h2>
+    <p class="sub" data-i18n="does_sub">From the first call to the paid invoice, without a stack of paper or five different apps.</p>
+    <ul class="signs">
+      <li><h3><span class="gloss c-orange" data-i18n="f1_h">Customers</span></h3><p data-i18n="f1_p">Every customer, address and appliance in one place. Bring them in from your phone contacts.</p></li>
+      <li><h3><span class="gloss c-blue" data-i18n="f2_h">Calendar</span></h3><p data-i18n="f2_p">See today, three days or the whole month. Drag a job to move it. Check today's route before you leave.</p></li>
+      <li><h3><span class="gloss c-green" data-i18n="f3_h">Invoices and estimates</span></h3><p data-i18n="f3_p">Build one in a few taps with your saved labor and parts. Pick from 11 designs and send a clean PDF.</p></li>
+      <li><h3><span class="gloss c-gold" data-i18n="f4_h">Money</span></h3><p data-i18n="f4_p">What you billed, what parts cost you, and which repairs bring in the most.</p></li>
+      <li><h3><span class="gloss c-purple" data-i18n="f5_h">Ask BUDDI</span></h3><p data-i18n="f5_p">Your built-in assistant. Ask it about your day, your customers or your numbers.</p></li>
+      <li><h3><span class="gloss c-teal" data-i18n="f6_h">Knowledge</span></h3><p data-i18n="f6_p">Repair videos, parts help and your inventory, plus your own saved tips for next time.</p></li>
+    </ul>
+  </section>
+
+  <section class="screens" aria-labelledby="screens-h">
+    <div class="wrap screens-grid">
+      <div>
+        <h2 id="screens-h" data-i18n="scr_h">Built to feel alive</h2>
+        <p class="sub" data-i18n="scr_p">Every screen is painted like a game, and it moves like one. Day or night, in English or Spanish, it is the same app.</p>
+        <ul class="chips">
+          <li data-i18n="c1">English and Spanish</li>
+          <li data-i18n="c2">Day and night looks</li>
+          <li data-i18n="c3">Keeps working without signal</li>
+          <li data-i18n="c4">Made for iPhone</li>
+        </ul>
+        <p class="tap" data-i18n="tap">Tap a moving screen to play it again.</p>
+      </div>
+      <div class="pair">
+        <button type="button" class="phone live" id="calendar" aria-label="Calendar screen from the app. Press to replay the animation."><img src="img/calendar.jpg" alt="" width="640" height="978" loading="lazy"></button>
+        <figure class="phone"><img src="img/invoice.jpg" alt="Invoice preview screen showing a finished invoice with PDF and Send buttons" width="640" height="970" loading="lazy"></figure>
+      </div>
+    </div>
+  </section>
+
+  <section class="support wrap" id="support">
+    <div class="board">
+      <div>
+        <h2 data-i18n="sup_h">Questions? Talk to us.</h2>
+        <p data-i18n="sup_p">Want to know when WerkBuddi is ready, or need help with the app? Send us an email and a real person will answer.</p>
+      </div>
+      <div><a class="mail" href="mailto:support@werkbuddi.com">support@werkbuddi.com</a></div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>&copy; 2026 WerkBuddi</span>
+    <span data-i18n="foot">Work smarter. Live better.</span>
+  </div>
+</footer>
+
+<script>
+(function () {
+  var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var store = { get: function (k) { try { return localStorage.getItem(k); } catch (e) { return null; } }, set: function (k, v) { try { localStorage.setItem(k, v); } catch (e) {} } };
+
+  /* ---- language ---- */
+  var es = {
+    nav_does: "Qué hace", nav_support: "Ayuda",
+    h1_a: "Trabaja mejor.", h1_b: "Vive mejor.",
+    lede: "WerkBuddi reúne tus clientes, trabajos, facturas y dinero en una sola app, hecha para técnicos de electrodomésticos y servicios a domicilio que manejan el negocio desde la camioneta.",
+    soon: "Muy pronto en el App Store", cta_support: "Contáctanos",
+    note: "En inglés y español. Modo de día y de noche.",
+    does_h: "Una app para todo el trabajo",
+    does_sub: "Desde la primera llamada hasta la factura pagada, sin montones de papel ni cinco apps distintas.",
+    f1_h: "Clientes", f1_p: "Cada cliente, dirección y electrodoméstico en un solo lugar. Impórtalos desde los contactos de tu teléfono.",
+    f2_h: "Calendario", f2_p: "Mira hoy, tres días o el mes completo. Arrastra un trabajo para moverlo. Revisa la ruta de hoy antes de salir.",
+    f3_h: "Facturas y presupuestos", f3_p: "Crea una en pocos toques con tu mano de obra y piezas guardadas. Elige entre 11 diseños y envía un PDF limpio.",
+    f4_h: "Finanzas", f4_p: "Lo que facturaste, lo que te costaron las piezas y qué reparaciones te dejan más.",
+    f5_h: "Pregunta a BUDDI", f5_p: "Tu asistente integrado. Pregúntale por tu día, tus clientes o tus números.",
+    f6_h: "Conocimiento", f6_p: "Videos de reparación, ayuda con piezas y tu inventario, además de tus propios consejos guardados.",
+    scr_h: "Hecha para sentirse viva",
+    scr_p: "Cada pantalla está pintada como un juego y se mueve como uno. De día o de noche, en inglés o en español, es la misma app.",
+    c1: "Inglés y español", c2: "Modo de día y de noche", c3: "Sigue funcionando sin señal", c4: "Hecha para iPhone",
+    tap: "Toca una pantalla en movimiento para verla otra vez.",
+    sup_h: "¿Preguntas? Escríbenos.",
+    sup_p: "¿Quieres saber cuándo estará lista WerkBuddi o necesitas ayuda con la app? Envíanos un correo y te responderá una persona.",
+    foot: "Trabaja mejor. Vive mejor."
+  };
+  var nodes = document.querySelectorAll("[data-i18n]"), en = {};
+  nodes.forEach(function (n) { en[n.getAttribute("data-i18n")] = n.textContent; });
+  function press(a, b, on) { document.getElementById(a).setAttribute("aria-pressed", String(on)); document.getElementById(b).setAttribute("aria-pressed", String(!on)); }
+  function setLang(lang) {
+    var t = lang === "es" ? es : en;
+    nodes.forEach(function (n) { var k = n.getAttribute("data-i18n"); if (t[k]) n.textContent = t[k]; });
+    document.documentElement.lang = lang; press("lang-en", "lang-es", lang === "en"); store.set("wb-lang", lang);
+  }
+  document.getElementById("lang-en").addEventListener("click", function () { setLang("en"); });
+  document.getElementById("lang-es").addEventListener("click", function () { setLang("es"); });
+  var savedLang = store.get("wb-lang");
+  if (savedLang === "es" || (!savedLang && (navigator.language || "").toLowerCase().indexOf("es") === 0)) setLang("es");
+
+  /* ---- day and night: follows the clock until you choose ---- */
+  function setTime(t, keep) { document.body.setAttribute("data-time", t); press("t-day", "t-night", t === "day"); if (keep) store.set("wb-time", t); }
+  document.getElementById("t-day").addEventListener("click", function () { setTime("day", true); });
+  document.getElementById("t-night").addEventListener("click", function () { setTime("night", true); });
+  var hour = new Date().getHours();
+  setTime(store.get("wb-time") || (hour >= 19 || hour < 6 ? "night" : "day"), false);
+
+  /* ---- depth: the backdrop drifts slower than the page ---- */
+  if (!reduce) {
+    var sky = document.getElementById("sky"), scene = document.getElementById("scene"), px = 0, ticking = false;
+    function place() { ticking = false; var y = Math.min(window.scrollY, scene.offsetHeight); sky.style.transform = "translate3d(" + px + "px," + (y * 0.35) + "px,0)"; var k = y / scene.offsetHeight; var hb = scene.querySelector(".board"); if (hb) { hb.style.setProperty("--bx", (3 + k * 38).toFixed(1) + "deg"); } var vn = document.getElementById("van"); if (vn) vn.style.translate = (px * -1.6).toFixed(1) + "px " + (y * -0.12).toFixed(1) + "px"; }
+    function ask() { if (!ticking) { ticking = true; requestAnimationFrame(place); } }
+    window.addEventListener("scroll", ask, { passive: true });
+    if (window.matchMedia("(pointer: fine)").matches) scene.addEventListener("pointermove", function (e) { px = (e.clientX / window.innerWidth - 0.5) * -44; ask(); });
+  }
+
+
+  /* ---- depth: every solid piece tilts toward the pointer, and folds up into place as it arrives ---- */
+  var solids = document.querySelectorAll(".board, .signs li, .phone");
+  solids.forEach(function (el) { el.classList.add("tilt", "breathe"); });
+  if (!reduce) {
+    var arrive = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.remove("reveal"); arrive.unobserve(e.target); } }); }, { threshold: 0.15 });
+    document.querySelectorAll(".signs li, .pair .phone, .support .board").forEach(function (el, i) { el.classList.add("reveal"); el.style.transitionDelay = (i % 3) * 0.09 + "s"; arrive.observe(el); });
+    if (window.matchMedia("(pointer: fine)").matches) solids.forEach(function (el) {
+      el.addEventListener("pointermove", function (e) {
+        var r = el.getBoundingClientRect(), x = (e.clientX - r.left) / r.width, y = (e.clientY - r.top) / r.height;
+        el.style.setProperty("--ry", ((x - 0.5) * 34).toFixed(2) + "deg"); el.style.setProperty("--rx", ((0.5 - y) * 28).toFixed(2) + "deg");
+        el.style.setProperty("--mx", (x * 100).toFixed(1) + "%"); el.style.setProperty("--my", (y * 100).toFixed(1) + "%");
+      });
+      el.addEventListener("pointerleave", function () { el.style.setProperty("--rx", "0deg"); el.style.setProperty("--ry", "0deg"); });
+    });
+  }
+
+
+  /* ---- a living world: leaves on the wind by day, fireflies and stars by night, sparks behind the page ---- */
+  if (!reduce) (function () {
+    var fx = document.getElementById("fx"), bg = document.getElementById("bgfx"), sceneEl = document.getElementById("scene");
+    var c1 = fx.getContext("2d"), c2 = bg.getContext("2d"), dpr = Math.min(window.devicePixelRatio || 1, 1.5);
+    var W1 = 0, H1 = 0, W2 = 0, H2 = 0, parts = [], stars = [], sparks = [], mode = "", last = 0;
+    var R = Math.random, TAU = Math.PI * 2;
+    var leafCols = ["#7ec850", "#4fa83a", "#b6d94c", "#f2c230", "#e58a2b"];
+    function size() {
+      W1 = sceneEl.clientWidth; H1 = sceneEl.clientHeight; fx.width = W1 * dpr; fx.height = H1 * dpr; c1.setTransform(dpr, 0, 0, dpr, 0, 0);
+      W2 = window.innerWidth; H2 = window.innerHeight; bg.width = W2 * dpr; bg.height = H2 * dpr; c2.setTransform(dpr, 0, 0, dpr, 0, 0);
+    }
+    function seed() {
+      mode = document.body.getAttribute("data-time"); parts = []; stars = [];
+      var n = Math.round(Math.min(46, Math.max(18, W1 / 30)));
+      for (var i = 0; i < n; i++) parts.push(mode === "night"
+        ? { x: R() * W1, y: H1 * (0.3 + R() * 0.65), a: R() * TAU, sp: 12 + R() * 22, ph: R() * TAU, bl: 0.6 + R() * 1.6, r: 1.6 + R() * 2.2 }
+        : (i % 3 === 0
+          ? { mote: 1, x: R() * W1, y: R() * H1, vy: -(6 + R() * 14), vx: 4 + R() * 10, ph: R() * TAU, r: 1 + R() * 2 }
+          : { x: R() * W1 * 1.2 - W1 * 0.2, y: R() * H1, vx: 26 + R() * 48, vy: 16 + R() * 30, rot: R() * TAU, vr: (R() - 0.5) * 3, flip: R() * TAU, vf: 1.5 + R() * 3, sw: R() * TAU, r: 5 + R() * 8, col: leafCols[(R() * leafCols.length) | 0] }));
+      if (mode === "night") for (var j = 0; j < 60; j++) stars.push({ x: R() * W1, y: R() * H1 * 0.42, ph: R() * TAU, sp: 0.6 + R() * 2.2, r: 0.5 + R() * 1.3 });
+    }
+    function seedSparks() { sparks = []; var n = Math.round(Math.min(70, Math.max(26, W2 / 22))); for (var i = 0; i < n; i++) sparks.push({ x: R() * W2, y: R() * H2, z: 0.25 + R() * 0.75, ph: R() * TAU, gold: R() < 0.6 }); }
+    function glow(c, x, y, r, col, a) { c.globalAlpha = a * 0.25; c.fillStyle = col; c.beginPath(); c.arc(x, y, r * 4, 0, TAU); c.fill(); c.globalAlpha = a * 0.55; c.beginPath(); c.arc(x, y, r * 2, 0, TAU); c.fill(); c.globalAlpha = a; c.fillStyle = "#fff"; c.beginPath(); c.arc(x, y, r * 0.8, 0, TAU); c.fill(); }
+    function frame(t) {
+      requestAnimationFrame(frame);
+      if (document.hidden) { last = t; return; }
+      var dt = Math.min(0.05, (t - last) / 1000 || 0.016); last = t; var s = t / 1000;
+      if (document.body.getAttribute("data-time") !== mode) seed();
+      if (window.scrollY < H1) {
+        c1.clearRect(0, 0, W1, H1);
+        for (var k = 0; k < stars.length; k++) { var st = stars[k]; c1.globalAlpha = 0.35 + 0.65 * Math.abs(Math.sin(s * st.sp + st.ph)); c1.fillStyle = "#fff"; c1.beginPath(); c1.arc(st.x, st.y, st.r, 0, TAU); c1.fill(); }
+        for (var i = 0; i < parts.length; i++) {
+          var p = parts[i];
+          if (mode === "night") {
+            p.a += (R() - 0.5) * 1.6 * dt * 6; p.x += Math.cos(p.a) * p.sp * dt; p.y += Math.sin(p.a) * p.sp * dt * 0.7;
+            if (p.x < -20) p.x = W1 + 20; if (p.x > W1 + 20) p.x = -20; if (p.y < H1 * 0.2) p.a = Math.abs(p.a); if (p.y > H1) p.y = H1 * 0.4;
+            glow(c1, p.x, p.y, p.r, "#ffe066", Math.max(0, Math.sin(s * p.bl + p.ph)) * 0.95);
+          } else if (p.mote) {
+            p.x += p.vx * dt; p.y += p.vy * dt; if (p.y < -10) { p.y = H1 + 10; p.x = R() * W1; } if (p.x > W1 + 10) p.x = -10;
+            glow(c1, p.x, p.y, p.r, "#fff6c8", 0.35 + 0.5 * Math.abs(Math.sin(s * 1.3 + p.ph)));
+          } else {
+            p.sw += dt * 1.4; p.x += (p.vx + Math.sin(p.sw) * 30) * dt; p.y += (p.vy + Math.cos(p.sw * 0.7) * 12) * dt; p.rot += p.vr * dt; p.flip += p.vf * dt;
+            if (p.y > H1 + 20 || p.x > W1 + 30) { p.x = R() * W1 - W1 * 0.25; p.y = -20; }
+            c1.save(); c1.translate(p.x, p.y); c1.rotate(p.rot); c1.scale(1, Math.cos(p.flip)); c1.globalAlpha = 0.9; c1.fillStyle = p.col;
+            c1.beginPath(); c1.moveTo(-p.r, 0); c1.quadraticCurveTo(0, -p.r * 0.7, p.r, 0); c1.quadraticCurveTo(0, p.r * 0.7, -p.r, 0); c1.fill();
+            c1.globalAlpha = 0.35; c1.strokeStyle = "#234d12"; c1.lineWidth = 0.8; c1.beginPath(); c1.moveTo(-p.r, 0); c1.lineTo(p.r, 0); c1.stroke(); c1.restore();
+          }
+        }
+        c1.globalAlpha = 1;
+      }
+      c2.clearRect(0, 0, W2, H2); var sy = window.scrollY;
+      for (var j = 0; j < sparks.length; j++) {
+        var q = sparks[j]; q.y -= (10 + 34 * q.z) * dt; q.x += Math.sin(s * 0.6 + q.ph) * 10 * q.z * dt;
+        if (q.y < -10) { q.y = H2 + 10; q.x = R() * W2; }
+        var yy = ((q.y - sy * q.z * 0.35) % (H2 + 20) + H2 + 20) % (H2 + 20) - 10;
+        glow(c2, q.x, yy, 0.8 + 1.8 * q.z, q.gold ? "#ffc21f" : "#4aa3ff", (0.25 + 0.6 * Math.abs(Math.sin(s * 1.1 + q.ph))) * q.z);
+      }
+      c2.globalAlpha = 1;
+    }
+    size(); seed(); seedSparks();
+    window.addEventListener("resize", function () { size(); seed(); seedSparks(); });
+    requestAnimationFrame(frame);
+  })();
+
+  /* ---- layered screens: load the layered file, then move each layer ---- */
+  function loadLayers(button, url, prefix, play) {
+    return fetch(url).then(function (r) { if (!r.ok) throw new Error(url); return r.text(); }).then(function (text) {
+      var doc = new DOMParser().parseFromString(text, "image/svg+xml");
+      if (doc.querySelector("parsererror")) throw new Error("parse");
+      doc.querySelectorAll("script, foreignObject").forEach(function (n) { n.remove(); });
+      // two screens share layer names, so give each file its own
+      doc.querySelectorAll("[id]").forEach(function (n) { n.setAttribute("id", prefix + n.getAttribute("id")); });
+      doc.querySelectorAll("*").forEach(function (n) {
+        Array.prototype.forEach.call(n.attributes, function (a) {
+          if (a.value.indexOf("url(#") === 0) a.value = a.value.replace("url(#", "url(#" + prefix);
+          else if (/href$/.test(a.name) && a.value.charAt(0) === "#") a.value = "#" + prefix + a.value.slice(1);
+        });
+      });
+      var source = document.importNode(doc.documentElement, true);
+      source.removeAttribute("width"); source.removeAttribute("height"); source.setAttribute("aria-hidden", "true");
+      function run() { var svg = source.cloneNode(true); button.replaceChildren(svg); if (!reduce) play(svg, function (id) { return svg.querySelector('[id="' + prefix + id + '"]'); }); }
+      button.addEventListener("click", run);
+      var seen = new IntersectionObserver(function (es) { if (es[0].isIntersecting) { seen.disconnect(); run(); } }, { threshold: 0.35 });
+      seen.observe(button);
+    }).catch(function () { /* the still picture stays */ });
+  }
+  function stagger(get, ids, base) { ids.forEach(function (id, i) { var g = get(id); if (g) { g.classList.add("in-up"); g.style.animationDelay = (base + i * 0.14) + "s"; } }); }
+
+  loadLayers(document.getElementById("money"), "img/money.svg", "m-", function (svg, get) {
+    var header = get("layer-header"); if (header) header.classList.add("in-drop");
+    stagger(get, ["layer-summary-card", "layer-metric-pills", "layer-analytics-card", "layer-most-billed-card", "layer-bottom-nav"], 0.15);
+    var chart = get("analytics-bar-chart");
+    if (chart) chart.querySelectorAll("rect").forEach(function (r, i) { r.classList.add("grow"); r.style.animationDelay = (0.7 + i * 0.07) + "s"; });
+    svg.querySelectorAll("text").forEach(function (t) {
+      var m = /^\$([\d,]+)\.(\d\d)$/.exec(t.textContent.trim()); if (!m || t.children.length) return;
+      var target = parseFloat(m[1].replace(/,/g, "") + "." + m[2]), start = performance.now() + 350, dur = 1100;
+      function fmt(v) { return "$" + v.toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 }); }
+      t.textContent = fmt(0);
+      (function tick(now) { var k = Math.min(1, Math.max(0, (now - start) / dur)), e = 1 - Math.pow(1 - k, 3); t.textContent = fmt(target * e); if (k < 1 && t.isConnected) requestAnimationFrame(tick); })(performance.now());
+    });
+    var big = Array.prototype.find.call(svg.querySelectorAll("text"), function (t) { return t.getAttribute("font-size") === "68"; });
+    if (big) big.classList.add("pulse");
+  });
+
+  loadLayers(document.getElementById("calendar"), "img/calendar.svg", "c-", function (svg, get) {
+    var logo = get("layer-brand-logo"); if (logo) logo.classList.add("in-drop");
+    stagger(get, ["layer-header-nav", "layer-date-bar", "layer-view-tabs", "layer-calendar-headers", "layer-time-labels", "layer-bottom-nav"], 0.1);
+    var now = get("layer-current-time-indicator"); if (now) now.classList.add("blink");
+  });
+})();
+</script>
+</body>
+</html>
