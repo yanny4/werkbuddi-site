@@ -140,6 +140,7 @@ a.gloss { transition: transform .12s ease; } a.gloss:hover { transform: translat
 .mail { font-family: var(--font-display); font-size: clamp(1.2rem, 2.5vw, 1.75rem); color: var(--gold); text-decoration: none; overflow-wrap: anywhere; }
 .mail:hover { text-decoration: underline; }
 footer { border-top: 1px solid var(--line); color: var(--ink-soft); font-size: .92rem; }
+footer .legal { display: flex; gap: 18px; } footer .legal a { color: var(--gold); }
 footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px 24px; padding-block: 24px; }
 
 
@@ -331,6 +332,7 @@ footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; g
   <div class="wrap">
     <span>&copy; 2026 WerkBuddi</span>
     <span data-i18n="foot">Work smarter. Live better.</span>
+    <span class="legal"><a href="privacy.html" data-i18n="l_priv">Privacy Policy</a> <a href="terms.html" data-i18n="l_terms">Terms of Use</a></span>
   </div>
 </footer>
 
@@ -356,7 +358,7 @@ footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; g
     f6_h: "Conocimiento", f6_p: "Videos de reparación, ayuda con piezas y tu inventario, además de tus propios consejos guardados.",
     scr_h: "Hecha para sentirse viva",
     scr_p: "Cada pantalla está pintada como un juego y se mueve como uno. De día o de noche, en inglés o en español, es la misma app.",
-    c1: "Inglés y español", c2: "Modo de día y de noche",
+    l_priv: "Política de privacidad", l_terms: "Términos de uso", c1: "Inglés y español", c2: "Modo de día y de noche",
     tap: "Toca una pantalla en movimiento para verla otra vez.",
     sup_h: "¿Preguntas? Escríbenos.",
     sup_p: "¿Quieres saber cuándo estará lista WerkBuddi o necesitas ayuda con la app? Envíanos un correo y te responderá una persona.",
